@@ -23,6 +23,12 @@ const SKINS: Record<string, ProductSkin> = {
     span: "xl:col-span-6",
     pipes: [{ dir: "left", at: "30%" }, { dir: "right", at: "38%" }, { dir: "down", at: "22%" }],
   },
+  "reharm-daily": {
+    sketch: { bg: "#f5e9cf", ink: "#1e2430" },
+    mat: "parchment",
+    layout: "split-media-first",
+    span: "xl:col-span-6",
+  },
   heatreel: {
     sketch: { bg: "linear-gradient(150deg, #f6a93b, #f07a3e)", ink: "#1e1410" },
     mat: "steel",

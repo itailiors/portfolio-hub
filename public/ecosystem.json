@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-21",
+  "updatedAt": "2026-12-03",
   "creator": {
     "name": "Itai Lior",
     "handle": "itailiors",
@@ -37,6 +37,8 @@
           "Comping Coach that listens to your voicings",
           "Improv Heatmap that scores your lines",
           "Concept Passport: track progress across all 12 keys",
+          "Harmony Catcher (beta): stamps the reharm moves you play on your own",
+          "Linked with Reharm Daily: daily puzzles deep-link into the matching lesson",
           "Runs in the browser, no install"
         ]
       },
@@ -57,6 +59,57 @@
         ],
         "architectureHighlight": "Engineered an interactive reharmonization engine connecting via MIDI expression pedals for dynamic chord complexity. Built a background Web Worker pipeline for traced generation and an \"Engine X-ray\" view, handling state transitions across a global circle-of-fifths memory.",
         "metrics": "Live Practice Dashboard • MIDI Hardware Integrated"
+      }
+    },
+    {
+      "id": "reharm-daily",
+      "name": "Reharm Daily",
+      "tagline": "One daily sheet of jazz-harmony puzzles.",
+      "category": "game",
+      "statusBadge": "Live · Free Web Games",
+      "platformLabel": "Daily Web Games",
+      "platforms": [
+        "web"
+      ],
+      "icon": "🗓️",
+      "imageUrl": "/images/reharm-daily.jpg",
+      "accentColor": "#B9532F",
+      "surface": "paper",
+      "consumerDescription": "A free daily sheet of short music puzzles: REHARM, STEPWISE, MEND, CHORD TRENCH and WALK. Play in a few minutes, keep a streak across the whole sheet, share your result, and jump into Reharm Lab to learn the idea behind each puzzle.",
+      "story": {
+        "audience": "Musicians and jazz students who want a small daily ear-and-theory workout, and anyone who likes Wordle-style daily games.",
+        "problem": "Harmony practice is easy to skip when it means a full session. A five-minute puzzle you can do on the bus is much easier to keep up every day.",
+        "steps": [
+          "Open the daily sheet: one new puzzle per game, every day.",
+          "Play the ones you like: reharmonize a melody, climb a voice-leading ladder, repair a progression, dive down the Chord Trench or build a walking bass line.",
+          "Your streak and Clean Sheet count are kept on your device, with no account.",
+          "Tap through to Reharm Lab for the lesson behind a puzzle."
+        ],
+        "features": [
+          "Five daily games on one sheet",
+          "A streak and Clean Sheet count across all games",
+          "Share your result as text",
+          "Links into Reharm Lab lessons",
+          "Free, no account, nothing leaves your device"
+        ]
+      },
+      "ctaText": "Play Today's Sheet",
+      "ctaUrl": "https://itailiors.github.io/reharm-daily/",
+      "repoUrl": "https://github.com/itailiors/reharm-daily",
+      "utmTag": "reharm-daily",
+      "media": {
+        "type": "placeholder",
+        "src": ""
+      },
+      "engineeringSpecs": {
+        "stack": [
+          "TypeScript",
+          "Vite",
+          "Web Audio API",
+          "localStorage"
+        ],
+        "architectureHighlight": "A static hub that reads each game's same-origin localStorage records through read-only adapters, so five independently shipped games share one streak and one daily sheet with no backend. Pure, unit-tested date, streak and share logic.",
+        "metrics": "5 live daily games • Zero backend • Auto-deployed to GitHub Pages"
       }
     },
     {
@@ -114,10 +167,9 @@
       "name": "PsychoScanner",
       "tagline": "Grade your psychometric practice test in seconds.",
       "category": "in-progress",
-      "statusBadge": "Beta · iOS & Android",
-      "platformLabel": "Mobile · iOS & Android",
+      "statusBadge": "Closed testing · Android",
+      "platformLabel": "Mobile · Android",
       "platforms": [
-        "ios",
         "android"
       ],
       "icon": "📝",
@@ -138,7 +190,7 @@
           "Copes with bent paper and dim lighting",
           "19 official practice exams with answer keys built in",
           "Instant scaled scoring",
-          "In beta on iOS & Android"
+          "Free, in closed testing on Android"
         ]
       },
       "ctaText": "Request Beta Access",
@@ -190,8 +242,8 @@
           "In development for PC"
         ]
       },
-      "ctaText": "Follow on itch.io",
-      "ctaUrl": "https://itch.io/profile/ogfenix",
+      "ctaText": "Watch the Dev Vlogs",
+      "ctaUrl": "https://www.youtube.com/@InfilimitGames",
       "utmTag": "bet-on-dave",
       "media": {
         "type": "placeholder",
@@ -288,6 +340,7 @@
           "Split mode with Total Commander style function keys",
           "F3 quick viewer for PDF, Office, images, text and hex",
           "Preview pane, native Share sheet, light and dark mode",
+          "Favorites, color themes and a guided tour",
           "Tray app with optional Win+E replacement"
         ]
       },
@@ -307,7 +360,7 @@
           "Win32"
         ],
         "architectureHighlight": "Hosts the native Windows shell view (IExplorerBrowser) inside each tab instead of re-implementing a file list, then layers a Total Commander style command system on top: marking, F5/F6 copy and move through Windows' own progress, conflict and undo handling, and registered preview handlers for the F3 quick viewer.",
-        "metrics": "v1.0.0 released • Co-built with my dad • MIT licensed"
+        "metrics": "v1.3.0 released • Co-built with my dad • MIT licensed"
       }
     }
   ]

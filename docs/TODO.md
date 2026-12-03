@@ -1,18 +1,17 @@
 # Hub TODO (manifest: public/ecosystem.json)
 
 Rule: only list public or near-public products. Work-in-progress projects stay off the hub until Itai says so.
+Last audit: 2026-12-03.
 
-## Add
-- [ ] Popcorn Parliament: group movie-night picker (React 19 + Vite, prototype complete). Source: ../Popcorn-Parliament/README.md and docs/handoff.md. Draft story/features from the README; Itai reviews the copy. Needs an icon, accent color and image (see docs/product-images.md).
-
-## Refresh existing entries
-- [ ] The Woodshed: repo and live site are now "Reharm Lab" (itailiors.github.io/reharm-lab). Decide the display name and update tagline/copy. Mention the new Reharm Daily bridge (Daily pill, deep links).
-- [ ] PsychoScanner: handoff says Android only, free, in Play closed testing. Update statusBadge, platforms, platformLabel and the CTA (currently an iOS & Android beta mailto). Later: swap the CTA for the Play link.
-- [ ] Bet on Dave: CTA points at the itch.io profile. Point it at the game page if one exists.
-- [ ] Explorer2: no repo found in claude-projects. Confirm its status and link.
-- [ ] HeatReel (repo yt-mip): confirm "live" status and the store link are current.
+## Open
+- [ ] Popcorn Parliament: prototype only, private repo, no deployed URL. Add once it has a public page. Source: ../Popcorn-Parliament/README.md and docs/handoff.md. Needs an icon, accent color and image (see docs/product-images.md).
+- [ ] Bet on Dave: no public page exists (repo is private, not on itch.io or Steam yet). CTA points at the Infilimit Games YouTube channel for now; swap for the store page at launch.
+- [ ] PsychoScanner: swap the beta mailto for the Google Play link once the closed test opens up.
+- [ ] Idea5: it's a Vercel app; the live URL is not recorded anywhere I could find. Add it as `ctaUrl` ("Open the App"), keeping the GitHub link as `repoUrl`.
+- [ ] Reharm Daily: cover is an agy sketch (public/images/reharm-daily.jpg); swap it if you want a different look.
+- [ ] HeatReel: confirm the store listing is still current (page loads; not re-verified in detail).
 
 ## Decided: NOT on the hub
 - BandOfMe: WIP, kept private so nobody copies it. Revisit at launch.
-- IO_GAMES (Reharm Daily, Tavdle): optional; Reharm Daily could be a mention inside the Woodshed card instead.
+- The individual Reharm Daily games (REHARM, STEPWISE, MEND, CHORD TRENCH, WALK, TAVDLE): covered by the single Reharm Daily entry.
 - Internal tooling (status-app, R1-Stocks-Reviewer, App-Marketing-HQ, EZ_ANSWER).
