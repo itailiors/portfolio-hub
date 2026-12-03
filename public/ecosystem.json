@@ -11,7 +11,7 @@
   "products": [
     {
       "id": "the-woodshed",
-      "name": "The Woodshed",
+      "name": "Reharm Lab",
       "tagline": "A living lead sheet that teaches you to reharmonize.",
       "category": "live-product",
       "statusBadge": "Live · Web App",
@@ -27,7 +27,7 @@
         "audience": "Jazz pianists and comping players who know their tunes' changes but want to hear, and play, richer harmony.",
         "problem": "Reharmonization is usually learned from books and theory videos, away from the instrument. You read about substitutions but never feel them under your fingers, in time.",
         "steps": [
-          "Open a tune and The Woodshed lays it out as a living lead sheet.",
+          "Open a tune and Reharm Lab lays it out as a living lead sheet.",
           "Turn the reharmonization dial, or press a MIDI expression pedal, to add color from plain triads up to altered substitutions.",
           "Plug in a MIDI keyboard: the Comping Coach listens to your voicings and the Improv Heatmap scores your lines.",
           "Collect stamps in all 12 keys on your Concept Passport as each idea sticks."
