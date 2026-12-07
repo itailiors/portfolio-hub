@@ -23,49 +23,16 @@ npm run preview
 npm run art       # regenerate the sketch illustrations in public/images/
 ```
 
-## Pages
+## Key files
 
-| Route | File | What |
-|---|---|---|
-| `/` | `pages/index.astro` | **Products hub**: intro, stats strip, filter chips (All / Web / Extensions / Mobile / Games), bento of product cards, latest 3 videos + channel links, jam-builds list |
-| `/products/<id>/` | `pages/products/[id].astro` | One page per manifest product: hero card, who it's for, the problem, how it works (steps), what you get, videos, under the hood, more products |
-| `/videos/` | `pages/videos.astro` | The two studio YouTube channels with their latest uploads (click-to-play) |
-| `/archive/` | `pages/archive.astro` | Game jams + session tapes |
-| `/about/` | `pages/about.astro` | **About & Jazz (the maker)**: CV hero, "How my products are built" showcase (user/engineering flip), experience, services, creative lab, drop-in widget, hire (`#hire`) |
-| 404 | `pages/404.astro` | |
-
-The nav (`sections/Nav.astro`) is shared: Products, Videos, Archive, the "About & Jazz (the maker)" button and the style slider. Pass `active` to highlight the current page. Hub copy comes from the manifest (`tagline`, `consumerDescription`, `platformLabel`, `story`); the hub's footer line names the instruments from `profile.creative.instruments`.
-
-## Layout
-
-```
-public/
-  ecosystem.json          ← PUBLIC cross-promo manifest (fetched by external apps; GitHub Pages serves it with CORS *)
-  favicon.svg
-src/
-  data/profile.json       ← CV timeline, services, creative bio — all copy for the CV sections
-  types/ecosystem.ts      ← TS types for ecosystem.json
-  styles/global.css       ← Tailwind import, @theme tokens, paper grain, .poster-frame / .rail-text / .numeral / .btn-* helpers
-  layouts/Layout.astro    ← Google Fonts: Bebas Neue, Playfair Display (italic), Space Grotesk, JetBrains Mono
-  styles/styles.css       ← the three site styles (token overrides + per-style skins), slider, wipe transition
-  lib/products.ts         ← reads public/ecosystem.json (single source of truth), resolves images, UTM + filter helpers
-  lib/skins.ts            ← per-product hub presentation: Sketchbook colors, Workshop material, layout, bento span, pipes
-  pages/                  ← index (hub), products/[id], archive, about, 404 — see "Pages"
-  components/
-    StyleSlider.astro     ← Poster · Workshop · Sketch slider (click, drag, arrow keys)
-    hub/                  ← ProductCard, ProductMedia (image / -color variant / art fallback), SiteFooter
-    ProductShowcase.tsx   ← React island: filter chips + global "✨ User View / ⚙️ Under the Hood" toggle + per-card flip
-    EcosystemDrawer.tsx   ← PORTABLE drop-in "More tools by me" drawer (see sync rules below)
-    DrawerPreview.tsx     ← site-only wrapper that simulates the drawer inside each host app
-    JazzPosterArt.tsx     ← pure-SVG generative poster art (variant "hero" | "card"); rendered static, no hydration
-    Monogram.astro        ← "IL" block monogram (also baked into public/favicon.svg)
-    sections/             ← static Astro sections: Nav, Hero, PosterSection (shell), Experience (+ Services), CreativeLab, Hire (+ footer)
-vercel.json
-```
+- `public/ecosystem.json` — the PUBLIC cross-promo manifest, fetched by external apps. `src/lib/products.ts` reads it (single source of truth) and `src/lib/skins.ts` holds per-product hub presentation. Hub copy comes from the manifest (`tagline`, `consumerDescription`, `platformLabel`, `story`).
+- `src/data/profile.json` — all copy for the CV sections on `/about/`.
+- `src/components/EcosystemDrawer.tsx` — the PORTABLE drop-in "More tools by me" drawer; changes must sync to the host apps (see `src/components/CLAUDE.md`).
+- Pages live in `src/pages/` (hub, `products/[id]`, videos, archive, about, 404). The shared nav is `sections/Nav.astro`; pass `active` to highlight the current page.
 
 ## Where the details live
 
-Reference sections were moved out of this file to keep every session cheap. Nested `CLAUDE.md` files load automatically when you work in their folder; files in `docs/` must be read first.
+Nested `CLAUDE.md` files load automatically when you work in their folder; files in `docs/` must be read first.
 
 - `src/styles/CLAUDE.md` — site styles (Poster · Workshop · Sketch), design tokens, per-style skins, slider and wipe, Poster design system
 - `src/lib/CLAUDE.md` — YouTube channels & videos (`youtube.ts`, `VideoCard`, `ChannelCard`)
@@ -78,13 +45,6 @@ Reference sections were moved out of this file to keep every session cheap. Nest
 ## Definition of done
 
 - `npm run check` → 0 errors / 0 warnings (a Stop hook runs it automatically when `.astro`/`.ts`/`.tsx` files changed).
-- For UI changes, also walk the "Verification checklist" below in the browser preview, in all three styles.
+- UI changes, in the browser preview in all three styles: no horizontal scroll at 375px on every page; the slider switches styles by click, drag and arrow keys and the choice survives a reload with no flash.
+- Before a deploy-affecting change: `npm run build` passes, its output has no root-relative `src`/`href` without the `/portfolio-hub` prefix, and after deploy `curl -I https://itailiors.github.io/portfolio-hub/ecosystem.json` shows `access-control-allow-origin: *`.
 - Report what you verified. Never say "done" without the check passing.
-
-## Verification checklist
-
-- `npm run build` passes with 0 errors / 0 warnings.
-- `curl -I https://itailiors.github.io/portfolio-hub/ecosystem.json` shows `access-control-allow-origin: *` after deploy.
-- `npm run build` output has no root-relative `src`/`href` without the `/portfolio-hub` prefix.
-- No horizontal scroll at 375px width — in all three styles, on every page.
-- Slider: click, drag and arrow keys switch styles; the choice survives a reload with no flash.
