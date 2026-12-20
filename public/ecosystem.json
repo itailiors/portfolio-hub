@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-20",
   "creator": {
     "name": "Itai Lior",
     "handle": "itailiors",
@@ -75,18 +75,18 @@
       "imageUrl": "/images/reharm-daily.jpg",
       "accentColor": "#B9532F",
       "surface": "paper",
-      "consumerDescription": "A free daily sheet of short music puzzles: REHARM, STEPWISE, MEND, CHORD TRENCH and WALK. Play in a few minutes, keep a streak across the whole sheet, share your result, and jump into Reharm Lab to learn the idea behind each puzzle.",
+      "consumerDescription": "A free daily sheet of short music puzzles: REHARM, STEPWISE, MEND, CHORD TRENCH, WALK and SUB SHEET. Play in a few minutes, keep a streak across the whole sheet, share your result, and jump into Reharm Lab to learn the idea behind each puzzle.",
       "story": {
         "audience": "Musicians and jazz students who want a small daily ear-and-theory workout, and anyone who likes Wordle-style daily games.",
         "problem": "Harmony practice is easy to skip when it means a full session. A five-minute puzzle you can do on the bus is much easier to keep up every day.",
         "steps": [
           "Open the daily sheet: one new puzzle per game, every day.",
-          "Play the ones you like: reharmonize a melody, climb a voice-leading ladder, repair a progression, dive down the Chord Trench or build a walking bass line.",
+          "Play the ones you like: reharmonize a melody, climb a voice-leading ladder, repair a progression, dive down the Chord Trench or build a walking bass line or swap in better chords on a lead sheet.",
           "Your streak and Clean Sheet count are kept on your device, with no account.",
           "Tap through to Reharm Lab for the lesson behind a puzzle."
         ],
         "features": [
-          "Five daily games on one sheet",
+          "Six daily games on one sheet",
           "A streak and Clean Sheet count across all games",
           "Share your result as text",
           "Links into Reharm Lab lessons",
@@ -108,8 +108,55 @@
           "Web Audio API",
           "localStorage"
         ],
-        "architectureHighlight": "A static hub that reads each game's same-origin localStorage records through read-only adapters, so five independently shipped games share one streak and one daily sheet with no backend. Pure, unit-tested date, streak and share logic.",
-        "metrics": "5 live daily games • Zero backend • Auto-deployed to GitHub Pages"
+        "architectureHighlight": "A static hub that reads each game's same-origin localStorage records through read-only adapters, so six independently shipped games share one streak and one daily sheet with no backend. Pure, unit-tested date, streak and share logic.",
+        "metrics": "6 live daily games • Zero backend • Auto-deployed to GitHub Pages"
+      }
+    },
+    {
+      "id": "donewell",
+      "name": "DoneWell",
+      "tagline": "Claude Code that doesn't say \"done\" until it has checked.",
+      "category": "live-product",
+      "statusBadge": "Live · Free Claude Code Plugin",
+      "platformLabel": "Claude Code Plugin",
+      "icon": "✅",
+      "accentColor": "#B8892B",
+      "surface": "night",
+      "consumerDescription": "A free, open-source Claude Code plugin that makes the agent work like a careful senior developer: a short brief before any edit, proof before it says \"done\", and a handoff when a long session runs out of room. Two-minute install, no account.",
+      "story": {
+        "audience": "Anyone who builds with Claude Code and is tired of \"Done!\" meaning nothing was run, of rebuilds nobody asked for, and of sessions that lose the thread.",
+        "problem": "Claude Code is fast, but it will happily call work finished without running it, touch things you told it to leave alone, and forget the plan halfway through a long session.",
+        "steps": [
+          "Install the plugin with one command; it works with any model, best on Opus at high effort.",
+          "Talk loosely. DoneWell has Claude write a short brief first: goal, what is known, what \"done\" means, what is off limits.",
+          "Edits are blocked until the brief exists, and off-limits paths need your yes.",
+          "Claude can't say \"done\" until its reply says what it checked and what it didn't. Past a long context it writes a handoff for the next session."
+        ],
+        "features": [
+          "A brief before edits, with off-limits paths enforced",
+          "No \"done\" without a Checked and Not checked report",
+          "Handoffs that survive long sessions and parallel jobs",
+          "Skills to set up a repo, score it, and turn corrections into rules",
+          "Plain JavaScript and Markdown: easy to read and change",
+          "Free and MIT licensed"
+        ]
+      },
+      "ctaText": "Install DoneWell",
+      "ctaUrl": "https://github.com/itailiors/donewell#installation-2-minute-setup",
+      "repoUrl": "https://github.com/itailiors/donewell",
+      "utmTag": "donewell",
+      "media": {
+        "type": "placeholder",
+        "src": ""
+      },
+      "engineeringSpecs": {
+        "stack": [
+          "Claude Code plugin",
+          "Node.js hooks",
+          "Markdown skills"
+        ],
+        "architectureHighlight": "Four hooks sit on Claude Code's prompt, edit and stop events: a router that asks for a brief, a gate that blocks edits until it exists, a gate that refuses \"done\" without a Checked report, and a session hook that picks up handoffs. State is per session, so parallel jobs in one folder never share a brief.",
+        "metrics": "4 hooks • Plain JavaScript and Markdown • MIT licensed"
       }
     },
     {

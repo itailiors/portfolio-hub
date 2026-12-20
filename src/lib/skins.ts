@@ -29,6 +29,12 @@ const SKINS: Record<string, ProductSkin> = {
     layout: "split-media-first",
     span: "xl:col-span-6",
   },
+  donewell: {
+    sketch: { bg: "#1e2430", ink: "#f7f3e8", btnBg: "#f7f3e8", btnInk: "#1e2430" },
+    mat: "slate",
+    layout: "split",
+    span: "xl:col-span-12",
+  },
   heatreel: {
     sketch: { bg: "linear-gradient(150deg, #f6a93b, #f07a3e)", ink: "#1e1410" },
     mat: "steel",

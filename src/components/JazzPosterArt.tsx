@@ -31,9 +31,10 @@ function rng(seed: string) {
 }
 
 /** Card motif: Bauhaus disc + bars (default), piano keys & pulses, or chaotic slants. */
-export type ArtMotif = "bauhaus" | "keys" | "slant";
+export type ArtMotif = "bauhaus" | "keys" | "slant" | "check";
 
 const MOTIF_BY_PRODUCT: Record<string, ArtMotif> = {
+  donewell: "check",
   "the-woodshed": "keys",
   "bet-on-dave": "slant",
 };
@@ -72,6 +73,7 @@ export default function JazzPosterArt({
   const common = { seed, surface, className, label, animate };
   if (motif === "keys") return <KeysArt {...common} />;
   if (motif === "slant") return <SlantArt {...common} />;
+  if (motif === "check") return <CheckArt {...common} />;
   return <CardArt {...common} accent={accent} />;
 }
 
@@ -135,6 +137,34 @@ function KeysArt({ seed, surface, className, label, animate }: MotifProps) {
       </g>
       <rect x="0" y="200" width="90" height="25" fill={P.crimson} />
       <circle cx="372" cy="28" r="9" fill={ivory} />
+    </svg>
+  );
+}
+
+/** DoneWell: a brief as ruled lines, the first rows ticked off, and one big brass check. */
+function CheckArt({ surface, className, label }: MotifProps) {
+  const brass = "#B8892B";
+  const bg = surface === "paper" ? P.paperWarm : P.char;
+  const line = surface === "paper" ? P.ink : P.cream;
+  const rows = [
+    { y: 52, w: 112, done: true },
+    { y: 92, w: 86, done: true },
+    { y: 132, w: 124, done: true },
+    { y: 172, w: 70, done: false },
+  ];
+  return (
+    <svg viewBox="0 0 400 225" className={className} role="img" aria-label={label} preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="225" fill={bg} />
+      {rows.map((row) => (
+        <g key={row.y}>
+          <rect x="34" y={row.y - 14} width="28" height="28" fill="none" stroke={line} strokeOpacity="0.8" strokeWidth="2.5" />
+          {row.done && <path d={`M40 ${row.y} L47 ${row.y + 7} L58 ${row.y - 9}`} fill="none" stroke={brass} strokeWidth="4" strokeLinecap="square" />}
+          <rect x="78" y={row.y - 3} width={row.w} height="6" fill={line} fillOpacity={row.done ? 0.85 : 0.35} />
+        </g>
+      ))}
+      <circle cx="292" cy="112" r="84" fill={brass} />
+      <path d="M248 114 L280 146 L340 78" fill="none" stroke={P.night} strokeWidth="18" strokeLinecap="square" strokeLinejoin="miter" />
+      <rect x="0" y="200" width="90" height="25" fill={P.crimson} />
     </svg>
   );
 }
