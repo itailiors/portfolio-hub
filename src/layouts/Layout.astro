@@ -7,7 +7,7 @@ interface Props {
   description?: string;
   /** Keep 404 and other utility pages out of search results. */
   noindex?: boolean;
-  /** Share image (jpg/png only). Root-relative with the base path already applied, or absolute. */
+  /** Share image (jpg/png; anything else falls back to /images/share.jpg). Root-relative with the base path already applied, or absolute. */
   image?: string;
   /** Structured data (schema.org) rendered as JSON-LD. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -22,7 +22,9 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = image && /\.(jpe?g|png|webp)$/i.test(image) ? new URL(image, Astro.site).href : undefined;
+// Social sites can't show SVG, so those pages (and pages with no image) share the studio card.
+const ownImage = image && /\.(jpe?g|png|webp)$/i.test(image) ? image : undefined;
+const imageUrl = new URL(ownImage ?? withBase("/images/share.jpg"), Astro.site).href;
 ---
 
 <!doctype html>
@@ -53,11 +55,13 @@ const imageUrl = image && /\.(jpe?g|png|webp)$/i.test(image) ? new URL(image, As
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Itai Lior // Software & Jazz" />
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+    <meta property="og:image" content={imageUrl} />
+    {!ownImage && <meta property="og:image:width" content="1200" />}
+    {!ownImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <meta name="twitter:image" content={imageUrl} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

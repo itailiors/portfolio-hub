@@ -35,6 +35,12 @@ const SKINS: Record<string, ProductSkin> = {
     layout: "split",
     span: "xl:col-span-12",
   },
+  "harmony-atlas": {
+    sketch: { bg: "#cfe3da", ink: "#1e2430" },
+    mat: "wood",
+    layout: "split",
+    span: "xl:col-span-6",
+  },
   heatreel: {
     sketch: { bg: "linear-gradient(150deg, #f6a93b, #f07a3e)", ink: "#1e1410" },
     mat: "steel",

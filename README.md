@@ -27,6 +27,7 @@ Everything is drawn with design tokens, type, CSS and inline SVG; no stock image
 | | Product | What it is | Built with |
 |---|---|---|---|
 | 🎹 | [**Reharm Lab**](https://itailiors.github.io/reharm-lab/) | Interactive jazz practice suite: reharmonization dial, MIDI comping coach, improv heatmap | React, Web Audio, Web Workers, Web MIDI |
+| 🧭 | [**Harmony Atlas**](https://itailiors.github.io/harmony-atlas/) | Playable music theory reference: 288 chords, 336 scales, progressions in all 12 keys, MIDI chord finder | TypeScript, Vite, Web Audio, Web MIDI |
 | 🔥 | [**HeatReel**](https://chromewebstore.google.com/detail/pljkjcipfkonmhnhfkfjbhjjkbhpfihf) | Chrome extension that turns YouTube's "most replayed" heatmap into a highlight reel | WXT, React, TypeScript |
 | 📝 | **PsychoScanner** | Phone-camera OMR grader for Israeli psychometric exam answer sheets (beta) | React Native (Expo), FastAPI, OpenCV |
 | 🎲 | **Bet on Dave** | Physics-driven multiplayer ragdoll game where spectators bet on the outcome | Unity, C#, FishNet |
