@@ -2,7 +2,9 @@
 
 ## Product images ("gallery frame")
 
-Current lineup, in display order: `the-woodshed` (main highlight), `reharm-daily`, `donewell` (no image: shows its generated art), `heatreel`, `psychoscanner`, `bet-on-dave`, `idea5`, `explorer2`.
+Current lineup, in display order: `the-woodshed` (main highlight), `reharm-daily`, `donewell` (no image: shows its generated art), `harmony-atlas`, `heatreel`, `psychoscanner`, `bet-on-dave`, `idea5`, `explorer2`.
+- `harmony-atlas.jpg` is a real screenshot: the playable chord stage from the Harmony Atlas home page.
+- `share.jpg` (1200x630) is the default social card for pages without a jpg/png of their own (home, about, videos, archive and products with SVG or generated art). Its source is `scripts/art/share.html`; the rebuild steps are in that file. A new product with a jpg/png `imageUrl` shares its own picture.
 - `explorer2.jpg` is a Gemini-generated raster (via `antigravity_image`) drawn to match the sketch style, not one of the `npm run art` scripts. It has no `-color` Sketchbook variant, so the Sketch style shows it as-is.
 
 - Images live in `public/images/` at each product's `imageUrl`: `woodshed.jpg` and `heatreel.png` (real screenshots), `psychoscanner.svg`, `idea5.svg` and `dave.svg` (generated sketch illustrations, see below). 16:9 crops look best; they're shown `object-cover`, centered. Raster screenshots are dimmed slightly (`brightness(0.86)`) until the card is hovered so bright UIs don't glare on the night canvas; `.svg` illustrations are exempt.

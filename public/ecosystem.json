@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-22",
   "creator": {
     "name": "Itai Lior",
     "handle": "itailiors",
@@ -157,6 +157,58 @@
         ],
         "architectureHighlight": "Four hooks sit on Claude Code's prompt, edit and stop events: a router that asks for a brief, a gate that blocks edits until it exists, a gate that refuses \"done\" without a Checked report, and a session hook that picks up handoffs. State is per session, so parallel jobs in one folder never share a brief.",
         "metrics": "4 hooks • Plain JavaScript and Markdown • MIT licensed"
+      }
+    },
+    {
+      "id": "harmony-atlas",
+      "name": "Harmony Atlas",
+      "tagline": "Look up any chord or scale, then hear it.",
+      "category": "live-product",
+      "statusBadge": "Live · Free Web Reference",
+      "platformLabel": "Music Theory Reference",
+      "platforms": [
+        "web"
+      ],
+      "icon": "🧭",
+      "accentColor": "#1B4596",
+      "imageUrl": "/images/harmony-atlas.jpg",
+      "consumerDescription": "A free music theory reference you can play: 288 chords, 336 scales and modes, 16 progressions in all 12 keys and 13 intervals, each with a clickable piano diagram and sound. Plug in a MIDI keyboard and it names the chord you're holding.",
+      "story": {
+        "audience": "Pianists, producers and students who need a chord, scale or progression right now and want to hear it, not just read it.",
+        "problem": "Most chord and scale charts are silent pictures, and many mix sharps and flats in the same chord. You find the notes but not the sound, or how to voice them.",
+        "steps": [
+          "Search for a chord, scale, interval or progression, or browse the tables by root.",
+          "Press play, or click the keys, to hear it on the built-in electric piano.",
+          "Switch between four playable voicings per chord, or move a progression to any of the 12 keys.",
+          "Follow the links to related scales, substitutions and resolutions."
+        ],
+        "features": [
+          "288 chords, 336 scales and modes, 16 progressions, 13 intervals",
+          "Correct sharp and flat spelling in every key",
+          "MIDI chord finder: play something and see its name",
+          "Interactive Tonnetz and Circle of Fifths",
+          "Six plain-English theory guides with playable examples",
+          "Free, no account, no tracking"
+        ]
+      },
+      "ctaText": "Open the Atlas",
+      "ctaUrl": "https://itailiors.github.io/harmony-atlas/",
+      "repoUrl": "https://github.com/itailiors/harmony-atlas",
+      "utmTag": "harmony-atlas",
+      "media": {
+        "type": "placeholder",
+        "src": ""
+      },
+      "engineeringSpecs": {
+        "stack": [
+          "TypeScript",
+          "Vite",
+          "Web Audio API",
+          "Web MIDI API",
+          "Inline SVG"
+        ],
+        "architectureHighlight": "A pure TypeScript theory engine computes spelling, voicings, scales and progressions, then prerenders every page to static HTML with inline SVG diagrams. A small client script adds Web Audio synthesis, MIDI chord detection and instant local search, with no runtime dependencies.",
+        "metrics": "669 prerendered pages • Zero runtime dependencies • Automated spelling and link audits"
       }
     },
     {
@@ -407,7 +459,7 @@
           "Win32"
         ],
         "architectureHighlight": "Hosts the native Windows shell view (IExplorerBrowser) inside each tab instead of re-implementing a file list, then layers a Total Commander style command system on top: marking, F5/F6 copy and move through Windows' own progress, conflict and undo handling, and registered preview handlers for the F3 quick viewer.",
-        "metrics": "v1.3.0 released • Co-built with my dad • MIT licensed"
+        "metrics": "v1.5.0 released • Co-built with my dad • MIT licensed"
       }
     }
   ]
