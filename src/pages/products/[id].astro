@@ -5,6 +5,7 @@ import Nav from "../../components/sections/Nav.astro";
 import ProductMedia from "../../components/hub/ProductMedia.astro";
 import SiteFooter from "../../components/hub/SiteFooter.astro";
 import { isWeb, productHref, products, readableOn, withUtm, type HubProduct } from "../../lib/products";
+import { productMeta } from "../../lib/seo";
 import { skinFor } from "../../lib/skins";
 import { withBase } from "../../lib/url";
 import ChannelCard from "../../components/hub/ChannelCard.astro";
@@ -17,6 +18,7 @@ export function getStaticPaths() {
 }
 
 const { product: p } = Astro.props as { product: HubProduct };
+const meta = productMeta(p);
 const skin = skinFor(p.id);
 const accent = p.accentColor ?? "#D9231A";
 const vars = [
@@ -53,8 +55,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`${p.name} — ${p.tagline} · Itai Lior`}
-  description={p.consumerDescription}
+  title={meta.title}
+  description={meta.description}
   image={p.image}
   jsonLd={jsonLd}
 >
